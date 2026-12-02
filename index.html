@@ -801,7 +801,9 @@ document.querySelectorAll(".account-copy").forEach(button=>button.addEventListen
 
 // Gallery fullscreen viewer: supports touch swipe and keyboard.
 (function(){
- const photos=Array.from(document.querySelectorAll('.gallery img'));
+ const tiles=Array.from(document.querySelectorAll('.gallery img'));
+ // Follow the visual collage order without changing its CSS layout.
+ const photos=[1,2,3,4,5,6,7,8,14,10,9,12,11,13].map(n=>tiles[n-1]).filter(Boolean);
  // Suppress native long-press image actions while preserving ordinary taps.
  document.querySelectorAll('.gallery img,.gallery-viewer img,.profile-row img,.history-photo img').forEach(function(img){img.setAttribute('draggable','false');img.addEventListener('dragstart',function(e){e.preventDefault();});img.addEventListener('contextmenu',function(e){e.preventDefault();});});
  const viewer=document.getElementById('galleryViewer');
