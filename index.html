@@ -621,6 +621,9 @@ html,body{background:#283527}
 .gallery img:nth-child(14){grid-column:1!important;grid-row:35/span 11!important;object-position:50% 45%!important}
 .gallery img:nth-child(9){grid-column:1!important;grid-row:46/span 6!important;object-position:center 8%!important}
 .gallery img:nth-child(11){grid-column:1!important;grid-row:52/span 7!important}
+/* Prevent native image long-press menus, including iOS WebKit. */
+img:not(#kakao-map img){-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important;pointer-events:none!important}
+.gallery,.gallery-viewer,.profile-row,.history-photo,.hero,.opening-screen{-webkit-touch-callout:none!important}
 </style>
 <!-- Trigger Cloudflare Pages build for latest hero layout -->
 <script>
@@ -828,7 +831,10 @@ document.querySelectorAll(".account-copy").forEach(button=>button.addEventListen
  viewer.querySelector('.gallery-close').addEventListener('click',close);
  viewer.querySelector('.gallery-prev').addEventListener('click',function(){show(index-1);});
  viewer.querySelector('.gallery-next').addEventListener('click',function(){show(index+1);});
- viewer.addEventListener('click',function(e){if(e.target===viewer)close();});
+ function hitsPhoto(photo,e){const r=photo.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;}
+ document.querySelector('.gallery').addEventListener('click',function(e){if(e.target!==this)return;const i=photos.findIndex(photo=>hitsPhoto(photo,e));if(i>=0){e.preventDefault();open(i);}});
+ viewer.addEventListener('click',function(e){if(e.target===viewer&&!hitsPhoto(large,e))close();});
+ document.addEventListener('contextmenu',function(e){if(e.target.closest('img,.gallery,.gallery-viewer,.profile-row,.history-photo,.hero,.opening-screen'))e.preventDefault();},true);
  viewer.addEventListener('touchstart',function(e){startX=e.changedTouches[0].clientX;},{passive:true});
  viewer.addEventListener('touchend',function(e){if(startX===null)return;let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));startX=null;},{passive:true});
  document.addEventListener('keydown',function(e){if(!viewer.classList.contains('is-visible'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(index-1);else if(e.key==='ArrowRight')show(index+1);});
