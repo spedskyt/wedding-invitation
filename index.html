@@ -654,6 +654,10 @@ html.intro-locked{overscroll-behavior:none}
  .opening-screen{max-width:500px!important}
  .music-control,.music-toast{right:max(12px,calc((100vw - 500px)/2 + 12px))}
 }
+/* Center the arch itself (slightly right of the source image center). */
+.history-photo img.wedding-arch-photo{width:min(100%,145px);height:auto;aspect-ratio:1/1!important;object-fit:cover!important;clip-path:inset(0 round 7px);transform:scale(1.075) translateX(-3.45%);transform-origin:center}
+.history-item:last-child .history-photo{overflow:hidden;border-radius:7px;width:min(100%,145px);justify-self:center;aspect-ratio:1/1}
+@media(max-width:380px){.history-item:last-child .history-photo{width:min(100%,128px)}}
 </style>
 <!-- Trigger Cloudflare Pages build for latest hero layout -->
 <script>
