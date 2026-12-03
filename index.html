@@ -637,6 +637,13 @@ img:not(#kakao-map img){-webkit-touch-callout:none!important;-webkit-user-select
  .hero .hero-message h2{font-size:27.09px}
  .hero .hero-message p{font-size:13.33px}
 }
+/* Keep the hero still during the opening-to-main transition. */
+html.intro-locked{overscroll-behavior:none}
+@media(min-width:701px){
+ .hero{height:calc(var(--initial-hero-viewport,100svh) - 44px);min-height:calc(var(--initial-hero-viewport,100svh) - 44px)}
+}
+.hero,.hero-content{transition:none!important;transform:none!important}
+.hero .hero-names,.hero .hero-message h2,.hero .hero-message .actions{animation:none!important;transform:none!important;opacity:1}
 </style>
 <!-- Trigger Cloudflare Pages build for latest hero layout -->
 <script>
@@ -705,28 +712,27 @@ if(!location.hash){
  window.addEventListener('pageshow',function(){window.scrollTo(0,0);});
  window.addEventListener('load',function(){window.scrollTo(0,0);},{once:true});
 }
-// Keep the invitation underneath stationary until the opening finishes.
+// Keep the page geometry unchanged during the opening crossfade.
 (function(){
  const cover=document.getElementById("opening-screen");
  if(!cover)return;
- const startY=window.scrollY||0;
- document.body.style.position="fixed";
- document.body.style.top=(-startY)+"px";
- document.body.style.left="0";
- document.body.style.right="0";
- document.body.style.width="100%";
- function unlock(){
-  document.body.style.position="";
-  document.body.style.top="";
-  document.body.style.left="";
-  document.body.style.right="";
-  document.body.style.width="";
-  window.scrollTo(0,startY);
- }
+ const root=document.documentElement;
+ root.style.setProperty('--initial-hero-viewport',window.innerHeight+'px');
+ root.classList.add('intro-locked');
+ function preventScroll(e){e.preventDefault();}
+ function preventKeys(e){if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))e.preventDefault();}
+ window.addEventListener('wheel',preventScroll,{passive:false});
+ window.addEventListener('touchmove',preventScroll,{passive:false});
+ window.addEventListener('keydown',preventKeys);
  window.setTimeout(function(){
   cover.classList.add("is-opening");
-  unlock();
-  window.setTimeout(function(){cover.remove();},1000);
+  window.setTimeout(function(){
+   cover.remove();
+   root.classList.remove('intro-locked');
+   window.removeEventListener('wheel',preventScroll);
+   window.removeEventListener('touchmove',preventScroll);
+   window.removeEventListener('keydown',preventKeys);
+  },1000);
  },4200);
 })();
 
