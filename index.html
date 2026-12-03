@@ -628,6 +628,15 @@ img:not(#kakao-map img){-webkit-touch-callout:none!important;-webkit-user-select
 @media(min-width:431px){
  .opening-screen{left:0!important;right:0!important;width:100%!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
 }
+/* Desktop hero uses the same typography and spacing as a 430px mobile invitation. */
+@media(min-width:701px){
+ .hero{box-sizing:border-box;width:100%;padding:24px 22px 34px;background-position:50% 43%;background-size:cover;height:calc(100svh - 44px);min-height:calc(100svh - 44px);max-height:none}
+ .hero-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+ .hero .hero-names{font-size:55.9px}
+ .hero .hero-message{max-width:300px}
+ .hero .hero-message h2{font-size:27.09px}
+ .hero .hero-message p{font-size:13.33px}
+}
 </style>
 <!-- Trigger Cloudflare Pages build for latest hero layout -->
 <script>
