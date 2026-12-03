@@ -624,6 +624,10 @@ html,body{background:#283527}
 /* Prevent native image long-press menus, including iOS WebKit. */
 img:not(#kakao-map img){-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important;pointer-events:none!important}
 .gallery,.gallery-viewer,.profile-row,.history-photo,.hero,.opening-screen{-webkit-touch-callout:none!important}
+/* Align desktop opening cover with the invitation's 430px page width. */
+@media(min-width:431px){
+ .opening-screen{left:0!important;right:0!important;width:100%!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
+}
 </style>
 <!-- Trigger Cloudflare Pages build for latest hero layout -->
 <script>
